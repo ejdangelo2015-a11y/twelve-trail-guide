@@ -14,7 +14,14 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AccessControl, useAccess } from "@/components/guide-shell";
-import { categories, procedures, meta, internalAccess, documentReview } from "@/lib/guide";
+import {
+  categories,
+  procedures,
+  meta,
+  internalAccess,
+  documentReview,
+  legalContact,
+} from "@/lib/guide";
 export const Route = createFileRoute("/tramites/$slug")({
   loader: ({ params }) => {
     const procedure = procedures.find((p) => p.slug === params.slug);
@@ -184,8 +191,10 @@ function ProcedurePage() {
             <p>{procedure.legal}</p>
             <h3>Canal institucional</h3>
             <p>
-              Correo institucional o expediente autorizado a Asesoría Legal. Confirmar el
-              destinatario con la delegación; no enviar documentación reservada desde esta guía.
+              Correo de ejemplo: <span className="break-all">{legalContact.email}</span> (ficticio ·
+              no enviar). Para una derivación real, confirmar con la delegación el correo
+              institucional o expediente autorizado. No enviar documentación reservada desde esta
+              guía.
             </p>
             <Button asChild>
               <Link to="/consultas">

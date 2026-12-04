@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageHeading } from "@/components/guide-shell";
-import { categories, meta, official } from "@/lib/guide";
+import { categories, meta, official, legalContact } from "@/lib/guide";
 export const Route = createFileRoute("/consultas")({
   head: () =>
     meta(
@@ -25,7 +25,7 @@ function Consultations() {
   const [reason, setReason] = useState("");
   const [prepared, setPrepared] = useState(false);
   function downloadDraft() {
-    const text = `BORRADOR DE CONSULTA INTERNA — NO ENVIADO\nRegistro Civil · Delegación Río Colorado\n\nCategoría: ${category}\nMotivo general: ${reason.trim() || "Caso no cubierto en la guía."}\n\nSolicito orientación sobre competencia, documentación y vía aplicable.\nFuente y antecedentes documentales: completar únicamente en el expediente institucional autorizado.\nCanal: correo institucional / expediente a Asesoría Legal, a confirmar por la delegación.\n\nNo incorporar datos personales o reservados a este borrador. Ley 25.326.\n`;
+    const text = `BORRADOR DE CONSULTA INTERNA — NO ENVIADO\nRegistro Civil · Delegación Río Colorado\n\nDestinatario de ejemplo: ${legalContact.email} — CORREO FICTICIO, NO ENVIAR\n\nCategoría: ${category}\nMotivo general: ${reason.trim() || "Caso no cubierto en la guía."}\n\nSolicito orientación sobre competencia, documentación y vía aplicable.\nFuente y antecedentes documentales: completar únicamente en el expediente institucional autorizado.\nCanal real: correo institucional / expediente a Asesoría Legal, a confirmar por la delegación. El correo de ejemplo no es un canal oficial.\n\nNo incorporar datos personales o reservados a este borrador. Ley 25.326.\n`;
     const url = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
     const anchor = document.createElement("a");
     anchor.href = url;
@@ -63,10 +63,10 @@ function Consultations() {
           <Mail size={25} />
           <h2>Asesoría Legal</h2>
           <p>
-            Derivar por correo institucional o expediente autorizado. Confirmar destinatario con la
-            delegación antes de enviar.
+            Correo de ejemplo para el piloto. No es un canal oficial y no permite enviar consultas.
           </p>
-          <span className="review-badge">Correo institucional pendiente</span>
+          <p className="break-all text-primary">{legalContact.email}</p>
+          <span className="review-badge">Ficticio · No enviar</span>
         </section>
       </div>
       <section className="info-section">

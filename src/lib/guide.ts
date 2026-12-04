@@ -1,4 +1,9 @@
 export const official = "https://registrocivil.rionegro.gov.ar/";
+export const legalContact = {
+  email: "asesoria.legal@registrocivil.example",
+  isFictional: true,
+  sendingEnabled: false,
+} as const;
 export const documentReview = {
   responsibleRole: "registry-delegate",
   responsibleLabel: "Delegado de cada Registro Civil",

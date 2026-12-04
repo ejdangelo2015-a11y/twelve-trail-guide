@@ -6,8 +6,14 @@ import {
   searchProcedures,
   internalAccess,
   documentReview,
+  legalContact,
 } from "@/lib/guide";
 describe("Reglas de la guía institucional", () => {
+  it("usa un contacto ficticio sin habilitar envíos", () => {
+    expect(legalContact.isFictional).toBe(true);
+    expect(legalContact.email.endsWith(".example")).toBe(true);
+    expect(legalContact.sendingEnabled).toBe(false);
+  });
   it("asigna la aprobación y revisión al delegado sin aprobar las fichas automáticamente", () => {
     expect(documentReview.responsibleRole).toBe("registry-delegate");
     expect(documentReview.status).toBe("pending");

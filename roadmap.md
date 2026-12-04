@@ -4,4 +4,4 @@
 - [x] Incorporar derivación, gobernanza de IA y evaluación piloto.
 - [x] Verificar navegación y reglas con pruebas.
 - [x] Confirmar responsable de revisión: delegado de cada Registro Civil.
-- [ ] Confirmar correo de Asesoría Legal (espera respuesta del usuario).
+- [x] Usar correo ficticio de Asesoría Legal a pedido del usuario, identificado y sin envíos.
