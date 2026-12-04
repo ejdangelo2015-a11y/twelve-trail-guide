@@ -10,33 +10,102 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CategoriasRouteImport } from './routes/categorias'
+import { Route as ConsultasRouteImport } from './routes/consultas'
+import { Route as FuentesRouteImport } from './routes/fuentes'
+import { Route as UsoIaRouteImport } from './routes/uso-ia'
+import { Route as TramitesSlugRouteImport } from './routes/tramites.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CategoriasRoute = CategoriasRouteImport.update({
+  id: '/categorias',
+  path: '/categorias',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConsultasRoute = ConsultasRouteImport.update({
+  id: '/consultas',
+  path: '/consultas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FuentesRoute = FuentesRouteImport.update({
+  id: '/fuentes',
+  path: '/fuentes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UsoIaRoute = UsoIaRouteImport.update({
+  id: '/uso-ia',
+  path: '/uso-ia',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TramitesSlugRoute = TramitesSlugRouteImport.update({
+  id: '/tramites/$slug',
+  path: '/tramites/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/categorias': typeof CategoriasRoute
+  '/consultas': typeof ConsultasRoute
+  '/fuentes': typeof FuentesRoute
+  '/uso-ia': typeof UsoIaRoute
+  '/tramites/$slug': typeof TramitesSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/categorias': typeof CategoriasRoute
+  '/consultas': typeof ConsultasRoute
+  '/fuentes': typeof FuentesRoute
+  '/uso-ia': typeof UsoIaRoute
+  '/tramites/$slug': typeof TramitesSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/categorias': typeof CategoriasRoute
+  '/consultas': typeof ConsultasRoute
+  '/fuentes': typeof FuentesRoute
+  '/uso-ia': typeof UsoIaRoute
+  '/tramites/$slug': typeof TramitesSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/categorias'
+    | '/consultas'
+    | '/fuentes'
+    | '/uso-ia'
+    | '/tramites/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/categorias'
+    | '/consultas'
+    | '/fuentes'
+    | '/uso-ia'
+    | '/tramites/$slug'
+  id:
+    | '__root__'
+    | '/'
+    | '/categorias'
+    | '/consultas'
+    | '/fuentes'
+    | '/uso-ia'
+    | '/tramites/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CategoriasRoute: typeof CategoriasRoute
+  ConsultasRoute: typeof ConsultasRoute
+  FuentesRoute: typeof FuentesRoute
+  UsoIaRoute: typeof UsoIaRoute
+  TramitesSlugRoute: typeof TramitesSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +117,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/categorias': {
+      id: '/categorias'
+      path: '/categorias'
+      fullPath: '/categorias'
+      preLoaderRoute: typeof CategoriasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/consultas': {
+      id: '/consultas'
+      path: '/consultas'
+      fullPath: '/consultas'
+      preLoaderRoute: typeof ConsultasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fuentes': {
+      id: '/fuentes'
+      path: '/fuentes'
+      fullPath: '/fuentes'
+      preLoaderRoute: typeof FuentesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/uso-ia': {
+      id: '/uso-ia'
+      path: '/uso-ia'
+      fullPath: '/uso-ia'
+      preLoaderRoute: typeof UsoIaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tramites/$slug': {
+      id: '/tramites/$slug'
+      path: '/tramites/$slug'
+      fullPath: '/tramites/$slug'
+      preLoaderRoute: typeof TramitesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CategoriasRoute: CategoriasRoute,
+  ConsultasRoute: ConsultasRoute,
+  FuentesRoute: FuentesRoute,
+  UsoIaRoute: UsoIaRoute,
+  TramitesSlugRoute: TramitesSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
