@@ -1,6 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { baseline, categories, procedures, searchProcedures, internalAccess } from "@/lib/guide";
+import {
+  baseline,
+  categories,
+  procedures,
+  searchProcedures,
+  internalAccess,
+  documentReview,
+} from "@/lib/guide";
 describe("Reglas de la guía institucional", () => {
+  it("asigna la aprobación y revisión al delegado sin aprobar las fichas automáticamente", () => {
+    expect(documentReview.responsibleRole).toBe("registry-delegate");
+    expect(documentReview.status).toBe("pending");
+  });
   it("incluye ocho categorías con una o dos fichas por categoría", () => {
     expect(categories).toHaveLength(8);
     for (const c of categories) {

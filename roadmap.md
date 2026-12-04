@@ -3,4 +3,5 @@
 - [x] Incorporar fichas, búsqueda, trazabilidad y acceso simulado.
 - [x] Incorporar derivación, gobernanza de IA y evaluación piloto.
 - [x] Verificar navegación y reglas con pruebas.
-- [ ] Confirmar responsable de revisión y correo de Asesoría Legal (espera respuesta del usuario).
+- [x] Confirmar responsable de revisión: delegado de cada Registro Civil.
+- [ ] Confirmar correo de Asesoría Legal (espera respuesta del usuario).

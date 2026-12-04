@@ -1,4 +1,9 @@
 export const official = "https://registrocivil.rionegro.gov.ar/";
+export const documentReview = {
+  responsibleRole: "registry-delegate",
+  responsibleLabel: "Delegado de cada Registro Civil",
+  status: "pending",
+} as const;
 export const categories = [
   {
     id: "nacimientos",

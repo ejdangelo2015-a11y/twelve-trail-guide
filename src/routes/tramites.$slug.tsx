@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AccessControl, useAccess } from "@/components/guide-shell";
-import { categories, procedures, meta, internalAccess } from "@/lib/guide";
+import { categories, procedures, meta, internalAccess, documentReview } from "@/lib/guide";
 export const Route = createFileRoute("/tramites/$slug")({
   loader: ({ params }) => {
     const procedure = procedures.find((p) => p.slug === params.slug);
@@ -221,7 +221,7 @@ function ProcedurePage() {
               </div>
               <div>
                 <dt>Responsable de revisión</dt>
-                <dd>Por designar · aprobación institucional</dd>
+                <dd>{documentReview.responsibleLabel}</dd>
               </div>
             </dl>
           </section>

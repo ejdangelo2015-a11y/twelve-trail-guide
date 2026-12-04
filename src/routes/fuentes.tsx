@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { BookOpen, ExternalLink, Clock3, Info } from "lucide-react";
 import { PageHeading } from "@/components/guide-shell";
-import { baseline, meta, procedures } from "@/lib/guide";
+import { baseline, meta, procedures, documentReview } from "@/lib/guide";
 export const Route = createFileRoute("/fuentes")({
   head: () =>
     meta(
@@ -26,8 +26,8 @@ function Sources() {
         <div>
           <strong>Revisión institucional pendiente</strong>
           <p>
-            Las fichas son datos de prueba del piloto. Deben ser aprobadas por el responsable de
-            revisión antes de utilizarlas para resolver un trámite.
+            Las fichas son datos de prueba del piloto. Deben ser aprobadas y revisadas por el
+            delegado de cada Registro Civil antes de utilizarlas para resolver un trámite.
           </p>
         </div>
       </div>
@@ -43,7 +43,7 @@ function Sources() {
             },
             {
               title: "Contrastar y validar",
-              text: "Comparar con la publicación oficial vigente. Registrar cambios y someter la ficha a revisión del área competente.",
+              text: "Comparar con la publicación oficial vigente. Registrar cambios y someter la ficha a revisión del delegado de cada Registro Civil.",
             },
             {
               title: "Aprobar y mantener",
@@ -85,7 +85,7 @@ function Sources() {
                       <Clock3 size={11} /> Revisión pendiente
                     </span>
                   </td>
-                  <td>Por designar · aprobación institucional</td>
+                  <td>{documentReview.responsibleLabel}</td>
                 </tr>
               ))}
             </tbody>
