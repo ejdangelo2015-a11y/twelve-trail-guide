@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application structure
+- Keep the shared institutional shell and simulated access state in `GuideShell` around the root outlet so navigation preserves the in-session access choice.
+- Keep procedure data and accent-insensitive search in `src/lib/guide.ts`; every procedure must carry its source and distinct desk/legal scope to keep the guide auditable.
+- Keep pilot feedback and referral drafts in session only: this is a navigable prototype, not a citizen-data collection or delivery service.
+- Use separate content routes with leaf metadata for the five guide sections and procedure details so every screen is directly navigable.
